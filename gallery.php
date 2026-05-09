@@ -127,7 +127,7 @@ $nominationNames = [
         <section class="page-header">
             <div class="container">
                 <h1>Галерея работ</h1>
-                <p>Онлайн-выставка лучших работ участников конкурса</p>
+                <p>Онлайн-выставка работ участников конкурса</p>
             </div>
         </section>
         
@@ -181,7 +181,7 @@ $nominationNames = [
                 <?php if (empty($groupedWorks)): ?>
                     <div class="empty-state">
                         <h2>Работ пока нет</h2>
-                        <p>Опубликованные работы появятся здесь после отбора жюри</p>
+                        <p>Опубликованные работы появятся здесь</p>
                     </div>
                 <?php else: ?>
                     <?php foreach ($groupedWorks as $nomination => $sections): ?>
