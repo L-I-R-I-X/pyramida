@@ -44,6 +44,25 @@ foreach ($winners as $winner) {
     $groupedWinners[$nomination][$section][] = $winner;
 }
 
+// Сортируем участников в каждом разделе по убыванию баллов
+foreach ($groupedWinners as $nomination => &$sections) {
+    foreach ($sections as $section => &$winnersInSection) {
+        usort($winnersInSection, function($a, $b) {
+            // Сначала по баллам (убывание)
+            if ($a['jury_score'] !== $b['jury_score']) {
+                return ($b['jury_score'] ?? 0) - ($a['jury_score'] ?? 0);
+            }
+            // Затем по дате создания (возрастание)
+            if ($a['created_at'] !== $b['created_at']) {
+                return strcmp($a['created_at'], $b['created_at']);
+            }
+            // Затем по ID
+            return $a['id'] - $b['id'];
+        });
+    }
+}
+unset($sections, $winnersInSection);
+
 $nominationNames = [
     'arch_composition' => 'Архитектурная композиция',
     'art_graphics' => 'Художественно-проектная графика',
@@ -118,13 +137,30 @@ $nominationNames = [
                                                             $winner['id']
                                                         );
                                                     }
-                                                    $placeText = $place > 0 ? getPlaceText($place) : '';
                                                     
-                                                    $medal = $index < 3 ? ['🥇', '🥈', '🥉'][$index] : ($index + 1) . '.';
+                                                    // Показываем только участников с местами 1-3
+                                                    if ($place > 3) {
+                                                        continue;
+                                                    }
+                                                    
+                                                    $placeText = getPlaceText($place);
+                                                    
+                                                    // Определяем медаль на основе места
+                                                    if ($place === 1) {
+                                                        $medal = '🥇';
+                                                    } elseif ($place === 2) {
+                                                        $medal = '🥈';
+                                                    } else {
+                                                        $medal = '🥉';
+                                                    }
+                                                    
+                                                    // CSS класс для строк победителей
+                                                    $winnerClass = 'winner-row winner-' . $place;
+                                                    
                                                     $galleryPath = UPLOAD_DIR_GALLERY . $winner['work_file'];
                                                     $galleryUrlPath = 'uploads/gallery/' . $winner['work_file'];
                                                 ?>
-                                                    <tr class="<?php echo $index < 3 ? 'winner-row winner-' . ($index + 1) : ''; ?>">
+                                                    <tr class="<?php echo $winnerClass; ?>">
                                                         <td class="medal-cell"><?php echo $medal; ?></td>
                                                         <td class="work-preview-cell">
                                                             <?php if (file_exists($galleryPath)): ?>

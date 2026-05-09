@@ -190,12 +190,33 @@ function getPlaceInNomination($pdo, $nomination, $section, $currentScore, $curre
         ]);
         $results = $stmt->fetchAll();
 
+        if (empty($results)) {
+            return 0;
+        }
+
+        // Группируем участников по баллам для определения мест
+        // Все участники с одинаковым количеством баллов получают одно место
+        $scoreGroups = [];
+        foreach ($results as $row) {
+            $score = $row['jury_score'];
+            if (!isset($scoreGroups[$score])) {
+                $scoreGroups[$score] = [];
+            }
+            $scoreGroups[$score][] = $row['id'];
+        }
+
+        // Сортируем группы по убыванию баллов
+        krsort($scoreGroups);
+
+        // Определяем место текущего участника
         $place = 0;
-        foreach ($results as $index => $row) {
-            if ($row['id'] == $currentId) {
-                $place = $index + 1;
+        $currentPlace = 1;
+        foreach ($scoreGroups as $score => $ids) {
+            if (in_array($currentId, $ids)) {
+                $place = $currentPlace;
                 break;
             }
+            $currentPlace++;
         }
 
         return $place > 0 ? $place : 1;
