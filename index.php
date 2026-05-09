@@ -60,7 +60,7 @@
                     </div>
                     <div class="timeline-item">
                         <div class="timeline-date">15 мая – 18 мая</div>
-                        <div class="timeline-title">3 этап: Онлайн-выставка</div>
+                        <div class="timeline-title">Публикация таблиц с результатами и доступ к скачиванию наградных документов</div>
                         <div class="timeline-desc">Проведение онлайн выставки на сайте Конкурса ПИРАМИДА по номинациям и разделам</div>
                     </div>
                 </div>
