@@ -20,6 +20,7 @@ try {
     $stmt = $pdo->query("
         SELECT id, fio, educational_institution, course, nomination, section, is_published, created_at 
         FROM applications 
+        WHERE is_published = 1
         ORDER BY nomination, section, created_at DESC
     ");
     $participants = $stmt->fetchAll();
@@ -73,7 +74,7 @@ $nominationNames = [
         <section class="section participants-section">
             <div class="container">
                 <div class="table-info">
-                    <p>В таблице представлены все участники конкурса, сгруппированные по номинациям и разделам. Работы не отображаются для защиты авторских прав.</p>
+                    <p>В таблице представлены участники конкурса, прошедшие модерацию, сгруппированные по номинациям и разделам. Работы не отображаются для защиты авторских прав.</p>
                 </div>
                 
                 <?php if (empty($groupedParticipants)): ?>
