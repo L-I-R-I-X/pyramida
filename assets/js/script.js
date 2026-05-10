@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('registerForm');
     const fileInput = document.getElementById('work');
     const maxSize = 20 * 1024 * 1024;
-    const minSize = 1 * 1024 * 1024;
+    const minSize = 1 * 1024;
     
     if (fileInput) {
         fileInput.addEventListener('change', function() {
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     return;
                 }
                 if (file.size < minSize) {
-                    alert('Размер файла должен быть не менее 1 Мб');
+                    alert('Размер файла должен быть не менее 1 Кб');
                     this.value = '';
                     return;
                 }

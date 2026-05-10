@@ -48,7 +48,7 @@ unset($_SESSION['form_data']);
                             <li><strong>Участники:</strong> студенты архитектурных и художественных учебных заведений</li>
                             <li><strong>Взнос:</strong> участие бесплатное</li>
                             <li><strong>Формат:</strong> JPG, JPEG (от 150 до 300 dpi)</li>
-                            <li><strong>Размер:</strong> от 1 Мб до 10 Мб</li>
+                            <li><strong>Размер:</strong> до 10 Мб</li>
                             <li><strong>Срок подачи:</strong> до 10 мая 2026</li>
                         </ul>
                         
@@ -178,7 +178,7 @@ unset($_SESSION['form_data']);
                                     <input type="file" id="work" name="work" accept=".jpg,.jpeg" required>
                                     <div class="file-upload-hint">
                                         <span>JPG, JPEG</span>
-                                        <span>1–10 Мб</span>
+                                        <span>до 10 Мб</span>
                                         <span>150–300 dpi</span>
                                     </div>
                                 </div>

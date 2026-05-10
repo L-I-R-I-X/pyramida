@@ -16,7 +16,7 @@
             <div class="container">
                 <h1>I Международный конкурс архитектурной графики и онлайн-выставка «Пирамида»</h1>
                 <p class="hero-subtitle">Для студентов ВУЗов, техникумов и колледжей</p>
-                <p class="hero-dates">📅 10 апреля – 18 мая 2026 г.</p>
+                <p class="hero-dates">📅 10 апреля – 14 мая 2026 г.</p>
                 <a href="register.php" class="btn btn-large">Подать заявку</a>
                 <a href="requirements.php" class="btn btn-outline">Требования к работам</a>
             </div>
@@ -59,7 +59,7 @@
                         <div class="timeline-desc">Работа жюри Конкурса</div>
                     </div>
                     <div class="timeline-item">
-                        <div class="timeline-date">15 мая – 18 мая</div>
+                        <div class="timeline-date">15 мая</div>
                         <div class="timeline-title">Публикация таблиц с результатами и доступ к скачиванию наградных документов</div>
                         <div class="timeline-desc">Проведение онлайн выставки на сайте Конкурса ПИРАМИДА по номинациям и разделам</div>
                     </div>

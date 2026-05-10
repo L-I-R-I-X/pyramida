@@ -33,7 +33,7 @@
                         </div>
                         <div class="requirement-detail">
                             <span class="label">Размер файла:</span>
-                            <span class="value">от 1 Мб до 10 Мб</span>
+                            <span class="value">до 10 Мб</span>
                         </div>
                     </div>
                     
