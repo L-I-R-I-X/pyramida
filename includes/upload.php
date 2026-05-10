@@ -83,6 +83,10 @@ if ($fileSize > UPLOAD_MAX_SIZE) {
     redirect(SITE_URL . 'register.php', 'Файл слишком большой (максимум 10 Мб)', 'error');
 }
 
+if ($fileSize < UPLOAD_MIN_SIZE) {
+    redirect(SITE_URL . 'register.php', 'Файл слишком маленький (минимум 1 Кб)', 'error');
+}
+
 if (!validateFileSignature($fileTmpName)) {
     redirect(SITE_URL . 'register.php', 'Файл не является изображением', 'error');
 }

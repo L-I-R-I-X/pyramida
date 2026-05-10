@@ -35,7 +35,7 @@ require_once __DIR__ . '/includes/functions.php';
                             <li><strong>Участники:</strong> студенты архитектурных и художественных учебных заведений</li>
                             <li><strong>Взнос:</strong> участие бесплатное</li>
                             <li><strong>Формат:</strong> JPG, JPEG (от 150 до 300 dpi)</li>
-                            <li><strong>Размер:</strong> от 1 Мб до 10 Мб</li>
+                            <li><strong>Размер:</strong> до 10 Мб</li>
                             <li><strong>Срок подачи:</strong> до 10 мая 2026</li>
                         </ul>
                         

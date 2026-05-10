@@ -1,26 +1,78 @@
 ```
-# Compiled and build artifacts
-*.pyc
-__pycache__/
-
-# Dependencies
-vendor/
-composer.lock
-
-# Environment
+# Environment variables
 .env
 .env.local
 .env.*
 
-# Logs and temp files
+# Logs
 *.log
-*.tmp
 
-# Editors
+# Temporary files
+*.tmp
+*.swp
+
+# Dependencies
+vendor/
+
+# Build artifacts
+dist/
+build/
+*.phar
+
+# IDE specific
 .vscode/
 .idea/
 
-# OS generated files
+# OS generated
 .DS_Store
 Thumbs.db
+
+# Cache directories
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Backup files
+*~
+*.bak
+*.orig
+
+# Composer/Packagist
+composer.lock
+vendor/
+
+# PHPUnit
+.phpunit.result.cache
+
+# Coverage reports
+coverage/
+*.gcda
+*.gcno
+
+# Development tools
+.php_cs
+.php_cs.dist
+.php_cs.cache
+
+# Session files
+sess_*
+
+# Upload related (if not part of core functionality)
+uploads/
+temp/
+tmp/
+
+# Database dumps
+*.sql
+*.dump
+*.backup
+
+# Configuration backups
+config.bak
+settings.local.php
+
+# Browser-sync
+.browser-sync*
 ```
