@@ -9,7 +9,19 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <?php include 'includes/header.php'; ?>
+    <?php 
+    $showRegistration = '1';
+    if (file_exists(__DIR__ . '/includes/db.php')) {
+        try {
+            require_once __DIR__ . '/includes/db.php';
+            if (file_exists(__DIR__ . '/includes/functions.php') && isset($pdo)) {
+                require_once __DIR__ . '/includes/functions.php';
+                $showRegistration = getSetting('show_registration', '1');
+            }
+        } catch (Exception $e) {
+        }
+    }
+    include 'includes/header.php'; ?>
     
     <main>
         <section class="hero">
@@ -17,7 +29,9 @@
                 <h1>I Международный конкурс архитектурной графики и онлайн-выставка «Пирамида»</h1>
                 <p class="hero-subtitle">Для студентов ВУЗов, техникумов и колледжей</p>
                 <p class="hero-dates">📅 10 апреля – 31 мая 2026 г.</p>
-                <a href="register.php" class="btn btn-large">Подать заявку</a>
+                <?php if ($showRegistration == '1'): ?>
+                    <a href="register.php" class="btn btn-large">Подать заявку</a>
+                <?php endif; ?>
                 <a href="requirements.php" class="btn btn-outline">Требования к работам</a>
             </div>
         </section>
@@ -113,7 +127,9 @@
             <div class="container">
                 <h2>Готовы участвовать?</h2>
                 <p>Зарегистрируйтесь сейчас и получите возможность представить свои работы широкой аудитории</p>
-                <a href="register.php" class="btn">Подать заявку</a>
+                <?php if ($showRegistration == '1'): ?>
+                    <a href="register.php" class="btn">Подать заявку</a>
+                <?php endif; ?>
                 <a href="polozhenie.php" class="btn btn-outline">Положение конкурса</a>
             </div>
         </section>

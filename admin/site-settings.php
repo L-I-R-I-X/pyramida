@@ -20,12 +20,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $showGallery = isset($_POST['show_gallery']) ? '1' : '0';
     $showCertificates = isset($_POST['show_certificates']) ? '1' : '0';
     $showDiplomas = isset($_POST['show_diplomas']) ? '1' : '0';
+    $showRegistration = isset($_POST['show_registration']) ? '1' : '0';
     
     updateSetting('show_participants_table', $showParticipants);
     updateSetting('show_winners_table', $showWinners);
     updateSetting('show_gallery', $showGallery);
     updateSetting('show_certificates', $showCertificates);
     updateSetting('show_diplomas', $showDiplomas);
+    updateSetting('show_registration', $showRegistration);
     
     $message = 'Настройки сохранены';
     $messageType = 'success';
@@ -36,6 +38,7 @@ $showWinners = getSetting('show_winners_table', '0');
 $showGallery = getSetting('show_gallery', '0');
 $showCertificates = getSetting('show_certificates', '0');
 $showDiplomas = getSetting('show_diplomas', '0');
+$showRegistration = getSetting('show_registration', '1');
 
 try {
     $stmt = $pdo->query("SELECT COUNT(*) as total FROM applications");
@@ -168,6 +171,23 @@ try {
                         <div class="setting-control">
                             <label class="toggle-switch">
                                 <input type="checkbox" name="show_diplomas" value="1" <?php echo $showDiplomas == '1' ? 'checked' : ''; ?>>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h2>📝 Форма подачи заявки</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h3>Показывать форму регистрации</h3>
+                            <p>Скрыть или показать страницу подачи заявок</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" name="show_registration" value="1" <?php echo $showRegistration == '1' ? 'checked' : ''; ?>>
                                 <span class="toggle-slider"></span>
                             </label>
                         </div>

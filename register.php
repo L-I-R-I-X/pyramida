@@ -5,11 +5,18 @@ require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/functions.php';
 
 
+$showRegistration = getSetting('show_registration', '1');
+
+if ($showRegistration !== '1') {
+    header('Location: index.php');
+    exit;
+}
+
 $success = isset($_GET['success']);
 $errors = $_SESSION['form_errors'] ?? [];
 $formData = $_SESSION['form_data'] ?? [];
 
-// Получаем данные об успешной отправке
+
 $applicationId = $_GET['application_id'] ?? null;
 $filename = $_GET['filename'] ?? null;
 

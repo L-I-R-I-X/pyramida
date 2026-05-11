@@ -77,6 +77,7 @@ function ensureSettingsTableExists() {
             'show_gallery' => '0',
             'show_certificates' => '0',
             'show_diplomas' => '0',
+            'show_registration' => '1',
             'gallery_sort_order' => 'date_desc',
         ];
 

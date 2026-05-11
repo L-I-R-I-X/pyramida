@@ -6,6 +6,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 $showParticipants = '0';
 $showWinners = '0';
 $showGallery = '0';
+$showRegistration = '1';
 
 if (file_exists(__DIR__ . '/db.php')) {
     try {
@@ -15,6 +16,7 @@ if (file_exists(__DIR__ . '/db.php')) {
             $showParticipants = getSetting('show_participants_table', '0');
             $showWinners = getSetting('show_winners_table', '0');
             $showGallery = getSetting('show_gallery', '0');
+            $showRegistration = getSetting('show_registration', '1');
         }
     } catch (Exception $e) {
     }
@@ -29,7 +31,9 @@ if (file_exists(__DIR__ . '/db.php')) {
         <nav class="main-nav">
             <a href="<?php echo BASE_URL; ?>index.php" class="<?php echo $currentPage === 'index' ? 'active' : ''; ?>">Главная</a>
             <a href="<?php echo BASE_URL; ?>polozhenie.php" class="<?php echo $currentPage === 'polozhenie' ? 'active' : ''; ?>">Положение</a>
-            <a href="<?php echo BASE_URL; ?>register.php" class="<?php echo $currentPage === 'register' ? 'active' : ''; ?>">Подать заявку</a>
+            <?php if ($showRegistration == '1'): ?>
+                <a href="<?php echo BASE_URL; ?>register.php" class="<?php echo $currentPage === 'register' ? 'active' : ''; ?>">Подать заявку</a>
+            <?php endif; ?>
             <?php if ($showGallery == '1'): ?>
                 <a href="<?php echo BASE_URL; ?>gallery.php" class="<?php echo $currentPage === 'gallery' ? 'active' : ''; ?>">Галерея</a>
             <?php endif; ?>
