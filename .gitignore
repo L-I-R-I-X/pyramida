@@ -1,78 +1,83 @@
-```
-# Environment variables
+```php
+# Compiled and build artifacts
+*.pyc
+__pycache__/
+*.o
+*.obj
+*.class
+*.exe
+*.dll
+*.so
+*.a
+*.out
+
+# Dependencies
+node_modules/
+venv/
+.venv/
 .env
 .env.local
 .env.*
 
-# Logs
+# Logs and temp files
 *.log
-
-# Temporary files
 *.tmp
 *.swp
+*.swo
 
-# Dependencies
-vendor/
-
-# Build artifacts
-dist/
-build/
-*.phar
-
-# IDE specific
+# Editors
 .vscode/
 .idea/
 
-# OS generated
+# System files
 .DS_Store
 Thumbs.db
 
-# Cache directories
-.cache/
-__pycache__/
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Build systems
+dist/
+build/
+target/
+.gradle/
+
+# Python specific
 *.pyc
+__pycache__/
 *.pyo
 *.pyd
+.Python
+*.so
 
-# Backup files
-*~
-*.bak
-*.orig
+# Cache directories
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
 
-# Composer/Packagist
-composer.lock
-vendor/
-
-# PHPUnit
-.phpunit.result.cache
-
-# Coverage reports
-coverage/
-*.gcda
-*.gcno
-
-# Development tools
-.php_cs
-.php_cs.dist
-.php_cs.cache
-
-# Session files
-sess_*
-
-# Upload related (if not part of core functionality)
-uploads/
-temp/
-tmp/
-
-# Database dumps
-*.sql
-*.dump
-*.backup
-
-# Configuration backups
-config.bak
-settings.local.php
-
-# Browser-sync
-.browser-sync*
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
 ```
